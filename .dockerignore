@@ -1,0 +1,6 @@
+# Only src/Dockerfile, src/settings.yml and src/entrypoint.sh are needed; never send env files.
+.git
+.github
+**/.env
+**/.env.*
+README.md

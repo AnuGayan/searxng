@@ -1,0 +1,22 @@
+# Static SearXNG settings, baked into the image. Everything not set here uses SearXNG's defaults.
+# Per-deployment values (secret, port, limiter, base URL, ...) come from the environment instead:
+# SEARXNG_* variables override the values below (see .env.example).
+use_default_settings: true
+
+general:
+  instance_name: "searxng"
+
+search:
+  safe_search: 1
+  # The json format is required for API clients: without it SearXNG answers them with 403 Forbidden.
+  formats:
+    - html
+    - json
+
+server:
+  # Placeholder on purpose: SearXNG refuses to start with it, so SEARXNG_SECRET must be provided.
+  secret_key: "ultrasecretkey"
+  # The bot limiter needs Valkey; enable it with SEARXNG_LIMITER=true and SEARXNG_VALKEY_URL.
+  limiter: false
+  public_instance: false
+  image_proxy: false

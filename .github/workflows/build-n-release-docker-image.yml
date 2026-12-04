@@ -1,0 +1,20 @@
+on:
+  push:
+    paths:
+      - src/**
+    branches:
+      - main
+  workflow_dispatch:
+
+name: Build and Release Docker Image
+
+jobs:
+  release_repo:
+    name: Release repo
+    uses: seminolehardrock/microservices-aks-pipeline/.github/workflows/lib-release-microservice-app.yml@main
+    with:
+      dockerFilePath: src/Dockerfile
+      apim: false
+      wizScan: true
+      envFile: false
+    secrets: inherit
